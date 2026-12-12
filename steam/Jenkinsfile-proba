@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(name: 'PROBA_BLEDU', defaultValue: false, description: 'Zasymuluj blad nowosci')
+    }
+
+    stages {
+        stage('Nowosci') {
+            steps {
+                warnError('Nie udalo sie pobrac nowosci') {
+                    sh './steam/proba-nowosci.sh'
+                }
+            }
+        }
+        stage('Gracze online') {
+            steps {
+                sh './steam/gracze.sh'
+            }
+        }
+    }
+}
