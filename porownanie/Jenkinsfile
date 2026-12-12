@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Porownanie gier') {
+            parallel {
+                stage('Counter-Strike 2') {
+                    steps {
+                        sh './porownanie/gracze.sh 730'
+                    }
+                }
+                stage('Dota 2') {
+                    steps {
+                        sh './porownanie/gracze.sh 570'
+                    }
+                }
+            }
+        }
+    }
+}
