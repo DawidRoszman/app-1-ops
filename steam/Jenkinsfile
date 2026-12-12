@@ -12,5 +12,10 @@ pipeline {
                 sh './steam/nowosci.sh'
             }
         }
+        stage('Opinie graczy') {
+            steps {
+                sh './steam/opinie.sh'
+            }
+        }
     }
 }
