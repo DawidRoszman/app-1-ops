@@ -1,0 +1,12 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Odprawa do pobrania') {
+            steps {
+                sh './steam/odprawa.sh'
+                archiveArtifacts artifacts: 'odprawa.txt'
+            }
+        }
+    }
+}
