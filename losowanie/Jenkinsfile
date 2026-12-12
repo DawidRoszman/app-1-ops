@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Gry do wyboru') {
+            steps {
+                sh 'cat losowanie/gry.txt'
+            }
+        }
+        stage('Losowanie') {
+            steps {
+                input message: 'Losowac gre dla ekipy?', ok: 'Losuj'
+                sh './losowanie/losuj.sh'
+            }
+        }
+    }
+}
